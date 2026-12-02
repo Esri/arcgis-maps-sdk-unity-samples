@@ -13,10 +13,10 @@ public class InputManager : MonoBehaviour
 {
     public UnityEvent InputTriggered;
     public UnityEvent InputEnded;
-
+    public TouchControls touchControls;
+    
     private InputActions inputActions;
     private bool isLeftShiftPressed;
-    private TouchControls touchControls;
 
     private void Awake()
     {
