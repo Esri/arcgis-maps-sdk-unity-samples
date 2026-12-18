@@ -18,7 +18,6 @@ public sealed class GaussianSplatControls : MonoBehaviour
     [SerializeField] private SplatLayerComparison comparison;
     [SerializeField] private Slider divider;
     [SerializeField] private GameObject layerLabels;
-    [SerializeField] private GameObject instructions;
     [SerializeField] private GameObject settingsButton;
     [SerializeField] private RectTransform settings;
     [SerializeField] private GameObject locations;
@@ -119,19 +118,12 @@ public sealed class GaussianSplatControls : MonoBehaviour
 
     public void ToggleSettings() => SetSettings(!settings.gameObject.activeSelf);
 
-    private void SetSettings(bool open)
+    public void SetSettings(bool open)
     {
         SetLocations(false);
         settings.gameObject.SetActive(open);
         settingsButton.SetActive(!open);
         UpdateLayerLabels();
-        if (open) instructions.SetActive(false);
-    }
-
-    public void ToggleInstructions()
-    {
-        if (settings.gameObject.activeSelf) ToggleSettings();
-        instructions.SetActive(!instructions.activeSelf);
     }
 
     public void ToggleLocations() => SetLocations(!locations.activeSelf);

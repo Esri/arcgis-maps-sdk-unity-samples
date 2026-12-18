@@ -13,6 +13,6 @@ Drag the purple divider to compare the two layers from the same camera. Both sid
 | Denver, Empower Field at Mile High | [2020 USGS 3DEP / DRCOG stadium LiDAR](https://www.arcgis.com/home/item.html?id=ea9bbc1b7de7459493b6bd21060fe47d) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=a1edea97b7be4324b32bff4619595978) |
 | Portcoast Industrial Facility, Vietnam | [Portcoast Industrial Zone integrated mesh](https://www.arcgis.com/home/item.html?id=7ed4b26defdc4143b2a0629751224e9d) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=d271ecae011d4fc29bb5dab1b55884a9) |
 
-Use **Splat Budget Factor** to change splat detail, or turn off **Enable Comparison Slider** for a full-width splat view at the selected location. The information button reopens the instructions.
+Use **Splat Budget Factor** to change splat detail, or turn off **Enable Comparison Slider** for a full-width splat view at the selected location. The instructions banner slides in from the right using the Measure sample's animation. Click **×** or open settings to slide it out; the information button toggles it.
 
 A single draw status circle appears in the center of the right pane while the shared map view is drawing. It stays centered as you drag the divider and is centered on the full view when comparison is off. It is controlled by `DisplayDrawStatusCreator` from the SDK's **Display Draw Status** sample. A cached location may show no circle.
