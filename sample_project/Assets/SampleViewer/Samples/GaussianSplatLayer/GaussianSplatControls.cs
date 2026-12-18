@@ -1,0 +1,138 @@
+// Copyright 2026 Esri.
+// Licensed under the Apache License, Version 2.0.
+
+using System.Globalization;
+using Esri.GameEngine.Layers;
+using UnityEngine;
+using UnityEngine.UI;
+
+public sealed class GaussianSplatControls : MonoBehaviour
+{
+    [System.Serializable]
+    private struct Site
+    {
+        public string name, leftLayer, splatLayer;
+        public double longitude, latitude, altitude, heading, pitch;
+    }
+
+    [SerializeField] private SplatLayerComparison comparison;
+    [SerializeField] private Slider divider;
+    [SerializeField] private GameObject layerLabels;
+    [SerializeField] private GameObject settingsButton;
+    [SerializeField] private RectTransform settings;
+    [SerializeField] private GameObject locations;
+    [SerializeField] private RectTransform locationArrow;
+    [SerializeField] private Site[] sites;
+    [SerializeField] private Button locationRow;
+    [SerializeField] private RectTransform selectionMark;
+    [SerializeField] private Text currentLocation;
+    [SerializeField] private Text leftCaption;
+    [SerializeField] private Toggle compareToggle;
+    [SerializeField] private GameObject switchOff;
+    [SerializeField] private GameObject switchOn;
+    [SerializeField] private Slider budget;
+    [SerializeField] private Text budgetValue;
+    private float previousBudget;
+    private Button[] rows;
+    private Color selectedColor;
+    private int selectedSite;
+    private bool labelsDismissed;
+    private float initialSplit;
+
+    private void Awake()
+    {
+        initialSplit = divider.normalizedValue;
+        rows = new Button[sites.Length];
+        selectedColor = locationRow.targetGraphic.color;
+        var choices = (RectTransform)locations.transform;
+        float rowHeight = ((RectTransform)locationRow.transform).rect.height;
+        for (int i = 0; i < sites.Length; ++i)
+        {
+            var row = i == 0 ? locationRow : Instantiate(locationRow, choices);
+            rows[i] = row;
+            row.name = sites[i].name;
+            row.GetComponentInChildren<Text>(true).text = sites[i].name;
+            ((RectTransform)row.transform).anchoredPosition = new Vector2(0, -i * rowHeight);
+            int index = i;
+            row.onClick.AddListener(() => SelectSite(index));
+            if (i != 0) row.targetGraphic.color = Color.clear;
+        }
+        selectionMark.SetParent(locationRow.transform, false);
+        choices.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, sites.Length * rowHeight);
+    }
+
+    private void SelectSite(int index)
+    {
+        var site = sites[index];
+        if (!comparison.SelectSite(site.leftLayer, site.splatLayer, site.longitude, site.latitude,
+            site.altitude, site.heading, site.pitch, out var caption)) return;
+
+        rows[selectedSite].targetGraphic.color = Color.clear;
+        rows[index].targetGraphic.color = selectedColor;
+        selectionMark.SetParent(rows[index].transform, false);
+        selectedSite = index;
+        currentLocation.text = site.name;
+        leftCaption.text = caption;
+        labelsDismissed = false;
+        divider.normalizedValue = initialSplit;
+        SetSettings(false);
+    }
+
+    private void OnEnable()
+    {
+        previousBudget = ArcGISGaussianSplatLayer.SplatBudgetFactor;
+        SetBudget(budget.value);
+        SetComparison(compareToggle.isOn);
+        comparison.SetSplit(divider.normalizedValue);
+    }
+
+    private void OnDisable()
+    {
+        ArcGISGaussianSplatLayer.SplatBudgetFactor = previousBudget;
+    }
+
+    public void SetBudget(float step)
+    {
+        float factor = step / 10f;
+        ArcGISGaussianSplatLayer.SplatBudgetFactor = factor;
+        budgetValue.text = factor.ToString("0.0", CultureInfo.InvariantCulture);
+    }
+
+    public void SetComparison(bool visible)
+    {
+        comparison.SetVisible(visible);
+        divider.gameObject.SetActive(visible);
+        switchOff.SetActive(!visible);
+        switchOn.SetActive(visible);
+        UpdateLayerLabels();
+    }
+
+    public void DismissLayerLabels()
+    {
+        labelsDismissed = true;
+        UpdateLayerLabels();
+    }
+
+    private void UpdateLayerLabels() =>
+        layerLabels.SetActive(!labelsDismissed && divider.gameObject.activeSelf && !settings.gameObject.activeSelf);
+
+    public void ToggleSettings() => SetSettings(!settings.gameObject.activeSelf);
+
+    public void SetSettings(bool open)
+    {
+        SetLocations(false);
+        settings.gameObject.SetActive(open);
+        settingsButton.SetActive(!open);
+        UpdateLayerLabels();
+    }
+
+    public void ToggleLocations() => SetLocations(!locations.activeSelf);
+
+    private void SetLocations(bool open)
+    {
+        locations.SetActive(open);
+        locationArrow.localRotation = Quaternion.Euler(0, 0, open ? 180 : 0);
+        float choicesHeight = ((RectTransform)locations.transform).rect.height;
+        settings.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 346 + (open ? choicesHeight : 0));
+    }
+}
