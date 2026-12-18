@@ -11,5 +11,8 @@ Drag the purple divider to compare the two layers from the same camera. Both sid
 | Zürich | [Integrated mesh](https://www.arcgis.com/home/item.html?id=a927cc77d79141a0a8026f8a07a96b57) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=34215399d6f346f3a2328fa243c87fd7) |
 | Stuttgart | [4 cm integrated mesh](https://www.arcgis.com/home/item.html?id=d2df22cca94144488b0fe0e21d26ada9) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=9220ac489a604e7eba02ffe4f6d40f84) |
 | Denver, Empower Field at Mile High | [2020 USGS 3DEP / DRCOG stadium LiDAR](https://www.arcgis.com/home/item.html?id=ea9bbc1b7de7459493b6bd21060fe47d) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=a1edea97b7be4324b32bff4619595978) |
+| Portcoast Industrial Facility, Vietnam | [Portcoast Industrial Zone integrated mesh](https://www.arcgis.com/home/item.html?id=7ed4b26defdc4143b2a0629751224e9d) | [Gaussian splats](https://www.arcgis.com/home/item.html?id=d271ecae011d4fc29bb5dab1b55884a9) |
 
 Use **Splat Budget Factor** to change splat detail, or turn off **Enable Comparison Slider** for a full-width splat view at the selected location. The information button reopens the instructions.
+
+A single draw status circle appears in the center of the right pane while the shared map view is drawing. It stays centered as you drag the divider and is centered on the full view when comparison is off. It is controlled by `DisplayDrawStatusCreator` from the SDK's **Display Draw Status** sample. A cached location may show no circle.

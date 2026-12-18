@@ -20,6 +20,7 @@ public sealed class SplatLayerComparison : MonoBehaviour
 {
     [SerializeField] private Camera mapCamera;
     [SerializeField] private RawImage tilesImage;
+    [SerializeField] private RectTransform rightPane;
     [SerializeField] private Shader litSceneNode;
     [SerializeField] private Shader unlitSceneNode;
 
@@ -127,6 +128,7 @@ public sealed class SplatLayerComparison : MonoBehaviour
     public void SetVisible(bool visible)
     {
         comparisonVisible = visible;
+        UpdateRightPane();
         if (tilesCamera)
         {
             tilesCamera.enabled = visible && isActiveAndEnabled;
@@ -145,7 +147,11 @@ public sealed class SplatLayerComparison : MonoBehaviour
     {
         tilesImage.rectTransform.anchorMax = new Vector2(fraction, 1);
         tilesImage.uvRect = new Rect(0, 0, fraction, 1);
+        UpdateRightPane();
     }
+
+    private void UpdateRightPane() =>
+        rightPane.anchorMin = new Vector2(comparisonVisible ? tilesImage.rectTransform.anchorMax.x : 0f, 0f);
 
     private void OnEnable()
     {
