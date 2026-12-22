@@ -32,7 +32,7 @@ public sealed class GaussianSplatControls : MonoBehaviour
     [SerializeField] private Toggle compareToggle;
     [SerializeField] private GameObject switchOff;
     [SerializeField] private GameObject switchOn;
-    [SerializeField] private Slider budget;
+    [SerializeField] private SplatBudgetSlider budget;
     [SerializeField] private Text budgetValue;
     private float previousBudget;
     private Button[] rows;
@@ -88,6 +88,7 @@ public sealed class GaussianSplatControls : MonoBehaviour
     private void OnEnable()
     {
         previousBudget = ArcGISGaussianSplatLayer.SplatBudgetFactor;
+        budget.Released += SetBudget;
         SetBudget(budget.value);
         SetComparison(compareToggle.isOn);
         comparison.SetSplit(divider.normalizedValue);
@@ -95,14 +96,38 @@ public sealed class GaussianSplatControls : MonoBehaviour
 
     private void OnDisable()
     {
-        ArcGISGaussianSplatLayer.SplatBudgetFactor = previousBudget;
+        budget.Released -= SetBudget;
+        ApplyBudget(previousBudget);
     }
 
     public void SetBudget(float step)
     {
         float factor = step / 10f;
-        ArcGISGaussianSplatLayer.SplatBudgetFactor = factor;
+        // Preview pointer changes locally. Keyboard changes have no pointer release.
+        if (!budget.IsAdjusting)
+        {
+            factor = ApplyBudget(factor);
+            budget.SetValueWithoutNotify(factor * 10f);
+        }
         budgetValue.text = factor.ToString("0.0", CultureInfo.InvariantCulture);
+    }
+
+    private float ApplyBudget(float factor)
+    {
+        if (ArcGISGaussianSplatLayer.SplatBudgetFactor == factor) return factor;
+
+        try
+        {
+            ArcGISGaussianSplatLayer.SplatBudgetFactor = factor;
+            return factor;
+        }
+        catch (System.Exception error) when (error.Message.Contains("boost shared_lock has no mutex"))
+        {
+            // SDK 2.5 reports this native lock failure as a plain System.Exception.
+            float current = ArcGISGaussianSplatLayer.SplatBudgetFactor;
+            Debug.LogWarning($"Could not set the splat budget factor to {factor}. Current factor: {current}. {error.Message}", this);
+            return current;
+        }
     }
 
     public void SetComparison(bool visible)
