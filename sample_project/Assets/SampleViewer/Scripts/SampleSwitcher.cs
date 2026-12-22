@@ -46,7 +46,7 @@ public class SampleSwitcher : MonoBehaviour
         animator = notificationMenu.GetComponent<Animator>();
         cam.enabled = true;
 
-        Invoke("SlideNotification", 2.0f);
+        Invoke(nameof(SlideNotification), 2.0f);
 
         if (!string.IsNullOrEmpty(apiKey))
         {
@@ -245,7 +245,14 @@ public class SampleSwitcher : MonoBehaviour
 
         cam.enabled = false;
 
-        animator.Play("NotificationAnim_Close");
+        if (IsInvoking(nameof(SlideNotification)))
+        {
+            CancelInvoke(nameof(SlideNotification));
+        }
+        else
+        {
+            animator.Play("NotificationAnim_Close");
+        }
 
         LoadNextScene();
     }

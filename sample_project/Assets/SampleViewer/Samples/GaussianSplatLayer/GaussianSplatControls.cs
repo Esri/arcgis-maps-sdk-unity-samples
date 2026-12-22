@@ -4,6 +4,7 @@
 using System.Globalization;
 using Esri.GameEngine.Layers;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public sealed class GaussianSplatControls : MonoBehaviour
@@ -18,6 +19,7 @@ public sealed class GaussianSplatControls : MonoBehaviour
     [SerializeField] private SplatLayerComparison comparison;
     [SerializeField] private Slider divider;
     [SerializeField] private GameObject layerLabels;
+    [SerializeField] private Button viewerButton;
     [SerializeField] private GameObject settingsButton;
     [SerializeField] private RectTransform settings;
     [SerializeField] private GameObject locations;
@@ -41,6 +43,11 @@ public sealed class GaussianSplatControls : MonoBehaviour
 
     private void Awake()
     {
+        // The viewer supplies its own animated menu button when it loads this scene additively.
+        const string viewerScene = "SampleViewer";
+        viewerButton.gameObject.SetActive(!SceneManager.GetSceneByName(viewerScene).isLoaded);
+        viewerButton.onClick.AddListener(() => SceneManager.LoadSceneAsync(viewerScene));
+
         initialSplit = divider.normalizedValue;
         rows = new Button[sites.Length];
         selectedColor = locationRow.targetGraphic.color;

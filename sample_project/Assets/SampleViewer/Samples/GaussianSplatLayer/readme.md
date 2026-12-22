@@ -1,6 +1,8 @@
 # Compare Gaussian splats with other 3D layers
 
-Open **GaussianSplatLayer**, configure the ArcGIS map's authentication for the basemap and elevation services, and enter Play mode on desktop. The sample uses the Gaussian splat budget API in ArcGIS Maps SDK for Unity 2.5.
+On desktop, open **SampleViewer**, enter Play mode, supply your ArcGIS API key, and choose **Samples > Gaussian splat layer**. Click the ArcGIS logo in the upper left to reopen the menu without leaving the comparison.
+
+You can also open **GaussianSplatLayer** directly, configure the ArcGIS map's authentication for the basemap and elevation services, and enter Play mode. In this case, clicking the logo leaves the standalone scene and opens **SampleViewer**. The sample uses the Gaussian splat budget API in ArcGIS Maps SDK for Unity 2.5.
 
 Drag the purple divider to compare the two layers from the same camera. Both sides are labeled until you start dragging. Open the gear and choose **Scene** to switch locations; selecting a scene restores the starting split and shows its labels again. Boston is the starting view. The public comparison layers are:
 
