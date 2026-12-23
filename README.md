@@ -31,6 +31,7 @@ This repository is made up of two separate Unity projects. If you would like to 
 ## Features
 * [Building Filter](sample_project/Assets/SampleViewer/Samples/BuildingFilter/readme.md) - Explore a building scene layer by toggling the visibility of different attributes.
 * [Feature service REST API](sample_project/Assets/SampleViewer/Samples/FeatureLayer/readme.md) - See how to query a feature service to create game objects in Unity located at real-world positions.
+* [Gaussian Splat Layer](sample_project/Assets/SampleViewer/Samples/GaussianSplatLayer/readme.md) - Compare Gaussian splats with point clouds, integrated meshes, and 3D Tiles using a draggable divider.
 * [Geocoding](sample_project/Assets/SampleViewer/Samples/Geocoding/readme.md) - Search for an address or click on the surface to get the address of that location.
 * [Geometry](sample_project/Assets/SampleViewer/Samples/Geometry/readme.md) - Draw polylines, polygons and envelopes on the map and get their lengths or areas.
 * [HitTest](sample_project/Assets/SampleViewer/Samples/HitTest/readme.md) - Visualize individual Buildings ID's from a 3D Object Scene Layer.
