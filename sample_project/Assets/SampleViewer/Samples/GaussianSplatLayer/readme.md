@@ -1,7 +1,10 @@
 # Compare Gaussian splats with other 3D layers
 
+<<<<<<< HEAD
 ![Building Construction Site in Redlands with a point cloud on the left and Gaussian splats on the right](GSL.png)
 
+=======
+>>>>>>> 70857f084346af5bc853b7cdb7b6f75cce2de62d
 ## How to use the sample
 
 On desktop, open **SampleViewer**, enter Play mode, supply your ArcGIS API key, and choose **Samples > Gaussian splat layer**. Click the ArcGIS logo in the upper left to reopen the menu without leaving the comparison.
