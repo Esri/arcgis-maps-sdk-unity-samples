@@ -1,5 +1,7 @@
 # Compare Gaussian splats with other 3D layers
 
+## How to use the sample
+
 On desktop, open **SampleViewer**, enter Play mode, supply your ArcGIS API key, and choose **Samples > Gaussian splat layer**. Click the ArcGIS logo in the upper left to reopen the menu without leaving the comparison.
 
 You can also open **GaussianSplatLayer** directly, configure the ArcGIS map's authentication for the basemap and elevation services, and enter Play mode. In this case, clicking the logo leaves the standalone scene and opens **SampleViewer**. The sample uses the Gaussian splat budget API in ArcGIS Maps SDK for Unity 2.5.
