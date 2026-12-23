@@ -99,6 +99,7 @@ public sealed class GaussianSplatControls : MonoBehaviour
 		currentLocation.text = site.name;
 		leftCaption.text = caption;
 		labelsDismissed = false;
+		compareToggle.isOn = true;
 		divider.normalizedValue = initialSplit;
 		SetSettings(false);
 	}
